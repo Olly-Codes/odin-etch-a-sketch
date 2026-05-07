@@ -1,13 +1,22 @@
 const container = document.querySelector("#container");
 const btn = document.querySelector("#btn");
-const divs = document.querySelectorAll(".box")
+const resetBtn = document.querySelector("#reset-btn");
 let squareSize = 50;
 let multiplier = 16;
 
 btn.addEventListener("click", () => {
     let userInput = Number(prompt("How many row's and columns would you like for your new grid?", "e.g. 8"));
     drawGrid(squareSize, userInput);
-})
+});
+
+resetBtn.addEventListener("click", () => {
+    const boxes = document.querySelectorAll(".box");
+    if (boxes) {
+        for (let box of boxes) {
+            box.style.backgroundColor = "white";
+        }
+    }
+});
 
 function drawGrid(squareSize, multiplier) {
     container.style.width = `${squareSize * multiplier}px`;
@@ -24,7 +33,7 @@ function drawGrid(squareSize, multiplier) {
             container.appendChild(newDiv);
 
             newDiv.addEventListener("mouseenter", (e) => {
-                console.log(e.target.style.backgroundColor = "red");
+                e.target.style.backgroundColor = "red";
             })
         }
     }
