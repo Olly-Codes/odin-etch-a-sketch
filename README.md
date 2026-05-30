@@ -1,4 +1,4 @@
-# odin-etch-a-sketch
+# etch-a-sketch
 A simple etch-a-sketch grid to draw on
 
 I have learnt how to:
